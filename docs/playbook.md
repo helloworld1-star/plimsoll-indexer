@@ -7,7 +7,7 @@ This playbook documents common failure modes, diagnostic steps, and recovery pro
 - [1. Database Connection and Migration Failures](#1-database-connection-and-migration-failures)
 - [2. RPC Drift and Node Lag](#2-rpc-drift-and-node-lag)
 - [3. Supply Poster Stalls and Backpressure](#3-supply-poster-stalls-and-backpressure)
-- [4. Event Ingestion Gaps and Replay Recovery](#5-event-ingestion-gaps-and-replay-recovery)
+- [4. Event Ingestion Gaps and Replay Recovery](#4-event-ingestion-gaps-and-replay-recovery)
 - [5. API Latency and Connection Pool Saturation](#5-api-latency-and-connection-pool-saturation)
 
 ---

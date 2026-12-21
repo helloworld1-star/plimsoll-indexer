@@ -310,7 +310,6 @@ func TestCircuitBreaker(t *testing.T) {
 	time.Sleep(60 * time.Millisecond)
 
 	if !cb.Allow() {
-		()
 		t.Fatal("should allow in half-open after cooldown")
 	}
 
