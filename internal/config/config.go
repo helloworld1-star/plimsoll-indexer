@@ -121,6 +121,14 @@ type Config struct {
 	// RetentionDays is how long snapshots, reports and breakdowns are kept.
 	// Zero keeps them forever.
 	RetentionDays int
+	// LogRotationMaxMB is the maximum size in megabytes before log rotation occurs.
+	LogRotationMaxMB int
+	// LogRotationMaxBackups is the maximum number of old log files to retain.
+	LogRotationMaxBackups int
+	// LogRotationMaxAge is the maximum number of days to retain old log files.
+	LogRotationMaxAge int
+	// LogRotationCompress determines if rotated log files should be compressed.
+	LogRotationCompress bool
 	// GraphQLEnabled mounts /graphql. It is off by default.
 	GraphQLEnabled bool
 	MetricsEnabled bool
@@ -457,6 +465,38 @@ func Validate() (Config, Report) {
 		rep.fail(i, fmt.Errorf("RETENTION_DAYS must be a non-negative integer, got %q", retentionValue))
 	} else {
 		c.RetentionDays = retention
+	}
+
+	logMaxMBVal := envOr("LOG_ROTATION_MAX_MB", "100")
+	rep.add("LOG_ROTATION_MAX_MB", "positive integer", logMaxMBVal, false, false)
+	if n, err := strconv.Atoi(logMaxMBVal); err != nil || n < 1 {
+		c.LogRotationMaxMB = 100
+	} else {
+		c.LogRotationMaxMB = n
+	}
+
+	logMaxBackupsVal := envOr("LOG_ROTATION_MAX_BACKUPS", "3")
+	rep.add("LOG_ROTATION_MAX_BACKUPS", "non-negative integer", logMaxBackupsVal, false, false)
+	if n, err := strconv.Atoi(logMaxBackupsVal); err != nil || n < 0 {
+		c.LogRotationMaxBackups = 3
+	} else {
+		c.LogRotationMaxBackups = n
+	}
+
+	logMaxAgeVal := envOr("LOG_ROTATION_MAX_AGE", "28")
+	rep.add("LOG_ROTATION_MAX_AGE", "non-negative integer", logMaxAgeVal, false, false)
+	if n, err := strconv.Atoi(logMaxAgeVal); err != nil || n < 0 {
+		c.LogRotationMaxAge = 28
+	} else {
+		c.LogRotationMaxAge = n
+	}
+
+	logCompressVal := envOr("LOG_ROTATION_COMPRESS", "true")
+	rep.add("LOG_ROTATION_COMPRESS", "boolean", logCompressVal, false, false)
+	if b, err := strconv.ParseBool(logCompressVal); err != nil {
+		c.LogRotationCompress = true
+	} else {
+		c.LogRotationCompress = b
 	}
 
 	bools := []struct {
