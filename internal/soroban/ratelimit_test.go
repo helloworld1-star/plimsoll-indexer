@@ -1,8 +1,6 @@
 package soroban
 
 import (
-	"testing"
-	"time"
 	"context"
 	"errors"
 	"io"
@@ -11,8 +9,9 @@ import (
 	"net/http/httptest"
 	"strings"
 	"sync"
+	"testing"
+	"time"
 )
-
 
 // captureHandler records log records so a test can assert a back-off is logged
 // at WARN level rather than reading formatted output.
@@ -32,7 +31,7 @@ func (h *captureHandler) Handle(_ context.Context, r slog.Record) error {
 
 func (h *captureHandler) WithAttrs([]slog.Attr) slog.Handler { return h }
 
-func (h *captureHandler) WithGroup(string) slog.Handler      { return h }
+func (h *captureHandler) WithGroup(string) slog.Handler { return h }
 
 func (h *captureHandler) warns() []slog.Record {
 	h.mu.Lock()

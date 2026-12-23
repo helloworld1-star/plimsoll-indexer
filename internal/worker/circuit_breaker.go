@@ -9,12 +9,12 @@ import (
 var ErrCircuitOpen = errors.New("circuit breaker is open")
 
 type CircuitBreaker struct {
-	mu           sync.Mutex
-	failureCount int
+	mu               sync.Mutex
+	failureCount     int
 	failureThreshold int
-	resetTimeout time.Duration
-	state        string // closed, open, half-open
-	lastFailure  time.Time
+	resetTimeout     time.Duration
+	state            string // closed, open, half-open
+	lastFailure      time.Time
 }
 
 func NewCircuitBreaker(failureThreshold int, resetTimeout time.Duration) *CircuitBreaker {
@@ -28,7 +28,7 @@ func NewCircuitBreaker(failureThreshold int, resetTimeout time.Duration) *Circui
 func (cb *CircuitBreaker) Execute(fn func() error) error {
 	cb.mu.Lock()
 	now := time.Now()
-	
+
 	if cb.state == "open" {
 		if now.Sub(cb.lastFailure) > cb.resetTimeout {
 			cb.state = "half-open"

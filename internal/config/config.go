@@ -519,7 +519,7 @@ func Validate() (Config, Report) {
 		c.RetentionDays = retention
 	}
 
-poolMaxValue := envOr("DATABASE_POOL_MAX_CONNS", "0")
+	poolMaxValue := envOr("DATABASE_POOL_MAX_CONNS", "0")
 	i = rep.add("DATABASE_POOL_MAX_CONNS", "non-negative integer; 0 uses the pool default", poolMaxValue, false, false)
 	poolMax, err := strconv.ParseInt(poolMaxValue, 10, 32)
 	if err != nil || poolMax < 0 {
@@ -534,7 +534,9 @@ poolMaxValue := envOr("DATABASE_POOL_MAX_CONNS", "0")
 	if err != nil || idle < 0 {
 		rep.fail(i, fmt.Errorf("DATABASE_POOL_MAX_CONN_IDLE_TIME %q is not a non-negative duration (e.g. 30m, 1h)", idleValue))
 	} else {
-		c.DatabasePool
+		c.DatabasePoolMaxConnIdleTime = idle
+	}
+
 	bools := []struct {
 		name string
 		def  bool

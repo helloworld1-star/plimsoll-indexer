@@ -1,19 +1,18 @@
 package soroban
 
 import (
-	"errors"
-	"sync"
-	"time"
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
+	"time"
 )
-
 
 // Defaults for RateLimitTransport. A congested RPC node usually lifts its
 // limit within a few seconds, so retries are cheap; the delays double from
@@ -264,6 +263,7 @@ func drainAndClose(resp *http.Response) {
 	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, drainLimit))
 	_ = resp.Body.Close()
 }
+
 var ErrCircuitOpen = errors.New("circuit breaker is open")
 
 type CircuitBreaker struct {

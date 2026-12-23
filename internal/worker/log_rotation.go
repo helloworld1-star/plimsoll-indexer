@@ -18,14 +18,14 @@ func ConfigureLogRotation(cfg LogConfig) (io.Writer, error) {
 	if cfg.LogPath == "" {
 		return os.Stdout, nil
 	}
-	
+
 	cleanedPath := filepath.Clean(cfg.LogPath)
 	// #nosec G302 G304
 	f, err := os.OpenFile(cleanedPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0600)
 	if err != nil {
 		return nil, err
 	}
-	
+
 	go func() {
 		ticker := time.NewTicker(1 * time.Hour)
 		defer ticker.Stop()
@@ -61,5 +61,5 @@ func cleanOldLogs(logPath string, retention time.Duration) {
 			}
 		}
 		return nil
-	});
+	})
 }
