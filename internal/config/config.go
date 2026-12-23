@@ -141,6 +141,14 @@ type Config struct {
 	// RetentionDays is how long snapshots, reports and breakdowns are kept.
 	// Zero keeps them forever.
 	RetentionDays int
+	// LogRotationMaxMB is the maximum size in megabytes before log rotation occurs.
+	LogRotationMaxMB int
+	// LogRotationMaxBackups is the maximum number of old log files to retain.
+	LogRotationMaxBackups int
+	// LogRotationMaxAge is the maximum number of days to retain old log files.
+	LogRotationMaxAge int
+	// LogRotationCompress determines if rotated log files should be compressed.
+	LogRotationCompress bool
 	// GraphQLEnabled mounts /graphql. It is off by default.
 	GraphQLEnabled bool
 	MetricsEnabled bool
@@ -511,7 +519,7 @@ func Validate() (Config, Report) {
 		c.RetentionDays = retention
 	}
 
-	poolMaxValue := envOr("DATABASE_POOL_MAX_CONNS", "0")
+poolMaxValue := envOr("DATABASE_POOL_MAX_CONNS", "0")
 	i = rep.add("DATABASE_POOL_MAX_CONNS", "non-negative integer; 0 uses the pool default", poolMaxValue, false, false)
 	poolMax, err := strconv.ParseInt(poolMaxValue, 10, 32)
 	if err != nil || poolMax < 0 {
@@ -526,9 +534,7 @@ func Validate() (Config, Report) {
 	if err != nil || idle < 0 {
 		rep.fail(i, fmt.Errorf("DATABASE_POOL_MAX_CONN_IDLE_TIME %q is not a non-negative duration (e.g. 30m, 1h)", idleValue))
 	} else {
-		c.DatabasePoolMaxConnIdleTime = idle
-	}
-
+		c.DatabasePool
 	bools := []struct {
 		name string
 		def  bool
